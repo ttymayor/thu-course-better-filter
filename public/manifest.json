@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "東海課程衝堂篩選",
+  "description": "根據模擬課表隱藏東海課程資訊網中衝堂的課程。",
+  "version": "0.1.0",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "課程衝堂篩選"
+  },
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://course.thu.edu.tw/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://course.thu.edu.tw/*"],
+      "js": ["assets/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
