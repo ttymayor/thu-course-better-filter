@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Switch } from "../components/ui/switch";
 
 type FilterStatus = {
   enabled: boolean;
@@ -72,12 +73,10 @@ export function Popup() {
           <strong>隱藏衝堂課程</strong>
           <small>{isSaving ? "更新中..." : statusText}</small>
         </span>
-        <input
-          type="checkbox"
-          role="switch"
+        <Switch
           checked={enabled}
           disabled={isSaving}
-          onChange={(event) => void updateEnabled(event.target.checked)}
+          onCheckedChange={(checked) => void updateEnabled(checked)}
         />
       </label>
     </main>

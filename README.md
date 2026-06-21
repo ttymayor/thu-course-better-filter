@@ -2,6 +2,9 @@
 
 根據東海課程資訊網同 origin 的 `localStorage.simSchedule`，在課程列表中隱藏與模擬課表衝堂的課程列。
 
+篩選開關會同時出現在 Chrome extension popup，以及課程列表 table 上方。兩邊共用同一個狀態，任一邊切換都會立即同步。Popup 使用 shadcn/ui Switch；課程列表 table 上方使用同款結構與 scoped CSS，避免把 React 掛載到目標網站頁面內。
+課程列表 table 上方的開關會讀取課程網站的 `localStorage.bs-theme`，值為 `dark` 時使用深色樣式，否則使用淺色樣式。
+
 ## Development
 
 ```bash
