@@ -19,6 +19,7 @@ const CONTROL_THUMB_CLASS = "thu-course-better-filter-control-thumb";
 const CONTROL_STATUS_CLASS = "thu-course-better-filter-control-status";
 const STYLE_ID = "thu-course-better-filter-style";
 const STATUS_STORAGE_KEY = "thuCourseFilterStatus";
+const COURSE_TABLE_ID = "course-table";
 
 let filterEnabled = false;
 let observer: MutationObserver | undefined;
@@ -136,7 +137,8 @@ function applyFilter(): void {
 
 function findCourseTables(): Array<{ element: HTMLTableElement; timeColumnIndex: number }> {
   const result: Array<{ element: HTMLTableElement; timeColumnIndex: number }> = [];
-  const tables = Array.from(document.querySelectorAll("table"));
+  const courseTable = document.getElementById(COURSE_TABLE_ID);
+  const tables = courseTable instanceof HTMLTableElement ? [courseTable] : [];
 
   for (const table of tables) {
     const timeColumnIndex = findTimeColumnIndex(table);
